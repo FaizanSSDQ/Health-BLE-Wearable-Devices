@@ -123,10 +123,27 @@ Designed and implemented end to end by the author for a health band project: sen
 BLE service and command interface, detection and calibration logic, the ESP32-S3 prototype and
 its port to Zephyr, and the desktop characterisation tool.
 
+## Repository layout
+
+```
+skinsense-optical-wear-detection/
+├── firmware/                 nRF52840 · Zephyr RTOS
+│   ├── CMakeLists.txt  prj.conf  sample.yaml
+│   ├── boards/nrf52840dk_nrf52840.overlay
+│   ├── dts/bindings/rohm,rpr0720.yaml        custom devicetree binding
+│   └── src/  main.c  rpr0720.c/.h  ble_shell.c/.h  commands.c
+│             calibration.c/.h  status_led.c/.h
+├── prototype-esp32s3/        first prototype (Arduino)
+└── studio/                   SkinSense Studio (Python desktop app)
+    ├── main.py  run_gui.bat  requirements.txt
+    └── rpr_gui/  main_window  protocol  transports  widgets  theme
+```
+
 ## Source code
 
-> 🔒 **Code hidden by the author.** The firmware and the desktop tool are not published.
-> Request access at **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
+> 🔒 **Code hidden by the author.** Every source file above is published as a stub: its first
+> two and last two lines, with the rest hidden. Request full access at
+> **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
 
 ---
 ## 👤 About the Author

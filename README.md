@@ -8,8 +8,9 @@ low-power design and the desktop software that makes the data visible.**
 ![BLE](https://img.shields.io/badge/Bluetooth-Low%20Energy-0082FC?logo=bluetooth&logoColor=white)
 ![Domain](https://img.shields.io/badge/domain-health%20bands%20%C2%B7%20wearables-2f855a)
 
-> 🔒 **Code hidden by the author.** These projects were designed for a health band project and
-> their source code is not published. Each project page describes the design, features and
+> 🔒 **Code hidden by the author.** These projects were designed for a health band project. Their
+> complete folder structure is published, but every source file shows only its first and last
+> two lines. Each project page describes the design, features and
 > engineering decisions. Request access at
 > **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
 

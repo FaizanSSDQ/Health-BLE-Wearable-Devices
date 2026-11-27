@@ -15,6 +15,13 @@ purpose-built desktop monitor.**
 
 ---
 
+![MotionCore Monitor: live 3D orientation of the sensor board](docs/monitor-3d-orientation.png)
+
+*The MotionCore Monitor connected to the band electronics at 1 Mbaud: the 3D model of the sensor
+board follows the device in real time using fused gyroscope and accelerometer data, with roll,
+pitch, heading and tilt dials. The status bar shows about 800 samples per second with zero
+sequence gaps and zero read errors.*
+
 ## Why motion matters in a health band
 
 Almost every feature of a health band starts with the motion sensor. Knowing how the wrist is
@@ -94,6 +101,11 @@ measurable during development and testing.
 | **Recording** | Every sample with raw values, angles, fused orientation and motion state, for offline analysis |
 | **Demo mode** | A scripted simulated sensor (flips, spins, shakes, taps, free fall) for testing without hardware |
 
+![MotionCore Monitor: instrument panel](docs/monitor-instrument-dials.png)
+
+*Instrument view: artificial horizon, roll, pitch, tilt, fused heading, total acceleration
+(1.00 g at rest), rotation rate and the three gyroscope axes.*
+
 Orientation comes from a complementary **Mahony filter**: gyroscope integration corrected by
 gravity, so roll and pitch stay drift-free while heading is tracked between resets.
 
@@ -120,10 +132,25 @@ Designed and implemented end to end by the author for a health band project: sen
 integration and firmware architecture, the timing and integrity scheme, and the desktop
 monitoring and calibration tool.
 
+## Repository layout
+
+```
+motioncore-imu-healthband/
+├── firmware/                 nRF52840 · Zephyr RTOS
+│   ├── CMakeLists.txt  prj.conf  app.overlay  sample.yaml
+│   └── src/  main.c  bmi270_fifo.c  bmi270_fifo.h
+├── monitor/                  MotionCore Monitor (Python desktop app)
+│   ├── run_gui.py  requirements.txt
+│   └── imu_gui/  main_window  protocol  sources  fusion  motion  calibration  recording
+│                 widgets/  board3d  dials
+└── docs/                     screenshots
+```
+
 ## Source code
 
-> 🔒 **Code hidden by the author.** The firmware and the desktop tool are not published.
-> Request access at **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
+> 🔒 **Code hidden by the author.** Every source file above is published as a stub: its first
+> two and last two lines, with the rest hidden. Request full access at
+> **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
 
 ---
 ## 👤 About the Author
