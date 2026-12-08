@@ -1,4 +1,4 @@
-# SkinSense: Optical Proximity and Wear Detection in HealthBands
+# Optical Wear Detection for a Health Band (IR Proximity Sensor over BLE)
 
 **Infrared proximity sensing for a health band: knows when the band is on the wrist and how
 well it sits on the skin, controlled and streamed over Bluetooth Low Energy from an nRF52840
@@ -18,7 +18,7 @@ running Zephyr RTOS.**
 ## Why wear detection matters
 
 A health band's optical sensors only produce trustworthy readings when the band is actually on
-the wrist and sitting close to the skin. SkinSense provides that knowledge. A small infrared LED
+the wrist and sitting close to the skin. This project provides that knowledge. A small infrared LED
 sends short pulses of light; a photodiode measures how much is reflected back. Skin close to the
 sensor reflects strongly, an empty band on a table reflects almost nothing. From this signal the
 band can:
@@ -64,7 +64,7 @@ flowchart LR
     STR -->|BLE notify| HOST
     HOST -->|BLE write| CMD
     STR -->|UART / RTT| HOST
-    subgraph Host["SkinSense Studio (desktop)"]
+    subgraph Host["Wear Detection Studio (desktop)"]
         HOST["BLE · UART · Simulator"] --> VIEW["Live plots · statistics<br/>register decoder · calibration · CSV"]
     end
 ```
@@ -82,7 +82,7 @@ stateDiagram-v2
     Streaming --> Searching: repeated read failures → bus recovery
 ```
 
-## SkinSense Studio
+## Wear Detection Studio
 
 A desktop application developed alongside the firmware for characterisation and testing. It
 connects over **Bluetooth LE**, a **serial port** or a built-in **simulator** that reproduces the
@@ -126,7 +126,7 @@ its port to Zephyr, and the desktop characterisation tool.
 ## Repository layout
 
 ```
-skinsense-optical-wear-detection/
+optical-wear-detection-rpr0720/
 ├── firmware/                 nRF52840 · Zephyr RTOS
 │   ├── CMakeLists.txt  prj.conf  sample.yaml
 │   ├── boards/nrf52840dk_nrf52840.overlay
@@ -134,7 +134,7 @@ skinsense-optical-wear-detection/
 │   └── src/  main.c  rpr0720.c/.h  ble_shell.c/.h  commands.c
 │             calibration.c/.h  status_led.c/.h
 ├── prototype-esp32s3/        first prototype (Arduino)
-└── studio/                   SkinSense Studio (Python desktop app)
+└── studio/                   Wear Detection Studio (Python desktop app)
     ├── main.py  run_gui.bat  requirements.txt
     └── rpr_gui/  main_window  protocol  transports  widgets  theme
 ```

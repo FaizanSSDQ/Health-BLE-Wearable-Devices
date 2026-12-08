@@ -1,0 +1,17 @@
+/*
+ * nRF52840 DK <-> AFE1594 AFE board (DC318)
+ *
+ *   DK pin   dir   DC318   signal
+ *   P1.05    -->   J2-3    SCLK            (shared by AFE1 and AFE2)
+ *   P1.07    -->   J2-1    SDIN  (MOSI)
+//
+// ------------------------------------------------------------------
+//  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+//  Rights to this code are reserved by the author and the client.
+//  Request Full Access to Author: Faizan Saleem Siddiqui
+//  Email: faizansaleemsdq@yahoo.com
+//  (71 of 79 lines of this file are hidden by the author)
+// ------------------------------------------------------------------
+//
+	status = "disabled";
+};

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="600" fill="#ffffff"/>
+  <text x="640" y="40" text-anchor="middle" font-size="24" font-weight="600" fill="#111827">Wearable biopotential (ECG) acquisition and BLE transmission</text>
+  <text x="640" y="66" text-anchor="middle" font-size="15" fill="#4b5563">electrodes → TI AFE1594 (24-bit, 4 channels) → nRF52840 (Zephyr) → Bluetooth LE → local receiver</text>
+
+  <!-- electrodes -->
+  <rect x="30" y="110" width="200" height="300" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="130" y="140" text-anchor="middle" font-size="17" font-weight="600" fill="#92400e">Electrodes</text>
+  <text x="130" y="162" text-anchor="middle" font-size="13" fill="#92400e">montage 1: limb-lead ECG</text>
+  <g font-size="14" fill="#1f2937">
+    <circle cx="62" cy="200" r="9" fill="#ffffff" stroke="#d97706" stroke-width="2"/><text x="82" y="205">RA → E1</text>
+    <circle cx="62" cy="240" r="9" fill="#ffffff" stroke="#d97706" stroke-width="2"/><text x="82" y="245">LA → E2</text>
+    <circle cx="62" cy="280" r="9" fill="#ffffff" stroke="#d97706" stroke-width="2"/><text x="82" y="285">LL → E3</text>
+    <circle cx="62" cy="320" r="9" fill="#d97706"/><text x="82" y="325">RL → E5 (driven)</text>
+  </g>
+  <text x="130" y="362" text-anchor="middle" font-size="12.5" fill="#92400e">lead I = LA − RA</text>
+  <text x="130" y="380" text-anchor="middle" font-size="12.5" fill="#92400e">lead II = LL − RA</text>
+  <text x="130" y="398" text-anchor="middle" font-size="12.5" fill="#92400e">lead III = LL − LA</text>
+
+  <line x1="232" y1="260" x2="290" y2="260" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="261" y="250" text-anchor="middle" font-size="12" fill="#374151">DB15</text>
+
+  <!-- AFE -->
+  <rect x="292" y="110" width="260" height="300" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="422" y="140" text-anchor="middle" font-size="17" font-weight="600" fill="#065f46">TI AFE1594 front end</text>
+  <text x="422" y="162" text-anchor="middle" font-size="13" fill="#065f46">AFE159RP4 · AFE board DC318</text>
+  <g font-size="13.5" fill="#1f2937">
+    <text x="310" y="196">• 4 channels, 24-bit ΔΣ ADC</text>
+    <text x="310" y="220">• gain 1.25 … 9, 4 µVpp noise</text>
+    <text x="310" y="244">• 125 SPS … 8 kSPS (250 default)</text>
+    <text x="310" y="268">• DC lead-off: 16 nA per electrode</text>
+    <text x="310" y="292">• RLD bias drive, CM sensing, WCT</text>
+    <text x="310" y="316">• internal test pattern</text>
+    <text x="310" y="340">• 1024-word FIFO: TAG, timestamp,</text>
+    <text x="324" y="360">ECG1..4, XOR checksum</text>
+  </g>
+
+  <!-- SPI -->
+  <line x1="554" y1="210" x2="626" y2="210" stroke="#374151" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="590" y="200" text-anchor="middle" font-size="12" fill="#374151">SPI 8 MHz</text>
+  <line x1="554" y1="290" x2="626" y2="290" stroke="#374151" stroke-width="2" marker-start="url(#a)"/>
+  <text x="590" y="280" text-anchor="middle" font-size="12" fill="#374151">DRDY</text>
+  <line x1="626" y1="350" x2="554" y2="350" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+  <text x="590" y="340" text-anchor="middle" font-size="12" fill="#374151">RESETZ, PDN</text>
+
+  <!-- nRF -->
+  <rect x="628" y="96" width="330" height="420" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="793" y="126" text-anchor="middle" font-size="17" font-weight="600" fill="#1e3a8a">nRF52840 · Zephyr RTOS</text>
+  <g font-size="13.5">
+    <rect x="648" y="142" width="290" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="161" fill="#1f2937" font-weight="600">AFE driver</text>
+    <text x="662" y="179" fill="#4b5563" font-size="12.5">40-bit frames, FIFO burst read on watermark</text>
+    <rect x="648" y="196" width="290" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="215" fill="#1f2937" font-weight="600">FIFO decoder</text>
+    <text x="662" y="233" fill="#4b5563" font-size="12.5">checksum, resync, lost-frame count, lead status</text>
+    <rect x="648" y="250" width="290" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="269" fill="#1f2937" font-weight="600">Stream scheduler</text>
+    <text x="662" y="287" fill="#4b5563" font-size="12.5">gated on contact + data-ready, 50 per frame</text>
+    <rect x="648" y="304" width="290" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="323" fill="#1f2937" font-weight="600">Command parser</text>
+    <text x="662" y="341" fill="#4b5563" font-size="12.5">ASCII: b s sp c1..c3 x…X z…Z lead ? …</text>
+    <rect x="648" y="358" width="290" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="377" fill="#1f2937" font-weight="600">BLE link</text>
+    <text x="662" y="395" fill="#4b5563" font-size="12.5">2M PHY, DLE 251, MTU 517, RSSI</text>
+    <rect x="648" y="412" width="140" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="662" y="431" fill="#1f2937" font-weight="600">MAX17055</text>
+    <text x="662" y="449" fill="#4b5563" font-size="12.5">battery (I²C)</text>
+    <rect x="798" y="412" width="140" height="44" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="812" y="431" fill="#1f2937" font-weight="600">Die temp</text>
+    <text x="812" y="449" fill="#4b5563" font-size="12.5">TEMP sensor</text>
+  </g>
+  <text x="793" y="490" text-anchor="middle" font-size="12.5" fill="#1e3a8a">one application thread owns AFE, montage and stream</text>
+
+  <!-- BLE -->
+  <line x1="960" y1="250" x2="1040" y2="250" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+  <line x1="1040" y1="330" x2="960" y2="330" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+  <text x="1000" y="236" text-anchor="middle" font-size="12" fill="#1e3a8a">TX notify</text>
+  <text x="1000" y="352" text-anchor="middle" font-size="12" fill="#1e3a8a">RX write</text>
+
+  <!-- receiver -->
+  <rect x="1042" y="110" width="210" height="300" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="1147" y="140" text-anchor="middle" font-size="17" font-weight="600" fill="#4c1d95">Local BLE device</text>
+  <text x="1147" y="162" text-anchor="middle" font-size="13" fill="#4c1d95">PC · phone · gateway</text>
+  <g font-size="13.5" fill="#1f2937">
+    <text x="1058" y="196">• classify by length</text>
+    <text x="1072" y="216" font-size="12.5" fill="#4b5563">16 B status / 514 B full</text>
+    <text x="1072" y="234" font-size="12.5" fill="#4b5563">other lengths = text</text>
+    <text x="1058" y="262">• CRC-8, sample markers</text>
+    <text x="1058" y="290">• counter gaps</text>
+    <text x="1058" y="318">• µV conversion, CSV</text>
+    <text x="1058" y="346">• commands from stdin</text>
+  </g>
+  <text x="1147" y="390" text-anchor="middle" font-size="12.5" fill="#4c1d95">tools/biopot_receiver.py</text>
+
+  <!-- bottom band -->
+  <rect x="30" y="536" width="1222" height="44" rx="10" fill="#f3f4f6"/>
+  <text x="641" y="563" text-anchor="middle" font-size="14" fill="#1f2937">250 SPS → one 514-byte frame every 200 ms (2.6 kB/s) · electrodes off → 16-byte status frame at the same cadence (32× less airtime)</text>
+</svg>

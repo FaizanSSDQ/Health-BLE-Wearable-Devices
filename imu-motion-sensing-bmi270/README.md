@@ -1,4 +1,4 @@
-# MotionCore: IMU for HealthBand
+# IMU Motion Sensing for a Health Band (BMI270 on nRF52840)
 
 **Motion-sensing engine for a wrist-worn health band: a 6-axis IMU sampled at up to 1600 Hz on
 an nRF52840 with Zephyr RTOS, delivered with exact sensor timestamps and analysed live in a
@@ -15,9 +15,9 @@ purpose-built desktop monitor.**
 
 ---
 
-![MotionCore Monitor: live 3D orientation of the sensor board](docs/monitor-3d-orientation.png)
+![IMU Monitor: live 3D orientation of the sensor board](docs/monitor-3d-orientation.png)
 
-*The MotionCore Monitor connected to the band electronics at 1 Mbaud: the 3D model of the sensor
+*The IMU Monitor connected to the band electronics at 1 Mbaud: the 3D model of the sensor
 board follows the device in real time using fused gyroscope and accelerometer data, with roll,
 pitch, heading and tilt dials. The status bar shows about 800 samples per second with zero
 sequence gaps and zero read errors.*
@@ -27,7 +27,7 @@ sequence gaps and zero read errors.*
 Almost every feature of a health band starts with the motion sensor. Knowing how the wrist is
 oriented and how it moves decides when the screen wakes, separates rest from activity, flags a
 fall or a hard impact, and tells the optical sensors when the wearer is still enough for a
-clean heart-rate or SpO₂ reading. MotionCore is that foundation: it turns the Bosch **BMI270**,
+clean heart-rate or SpO₂ reading. This project is that foundation: it turns the Bosch **BMI270**,
 an ultra-low-power IMU designed for wearables, into a dependable, precisely timed stream of
 acceleration and rotation data, and gives the team a tool to see, measure and calibrate it.
 
@@ -58,7 +58,7 @@ flowchart LR
         DRV --> OUT["Async DMA output<br/>table or compact"]
     end
     OUT --> APP
-    subgraph Host["MotionCore Monitor (desktop)"]
+    subgraph Host["IMU Monitor (desktop)"]
         APP["Parser<br/>auto-detects format"] --> FUS["Sensor fusion<br/>roll · pitch · yaw"]
         APP --> EVT["Motion events<br/>still · moving · shock · free fall"]
         APP --> CAL["Calibration<br/>gyro bias · 6-position accel"]
@@ -85,7 +85,7 @@ sequenceDiagram
     Note over N: a fallback timer drains the FIFO<br/>if the interrupt line is absent
 ```
 
-## The MotionCore Monitor
+## The IMU Monitor
 
 A desktop application built alongside the firmware to make the sensor's behaviour visible and
 measurable during development and testing.
@@ -101,7 +101,7 @@ measurable during development and testing.
 | **Recording** | Every sample with raw values, angles, fused orientation and motion state, for offline analysis |
 | **Demo mode** | A scripted simulated sensor (flips, spins, shakes, taps, free fall) for testing without hardware |
 
-![MotionCore Monitor: instrument panel](docs/monitor-instrument-dials.png)
+![IMU Monitor: instrument panel](docs/monitor-instrument-dials.png)
 
 *Instrument view: artificial horizon, roll, pitch, tilt, fused heading, total acceleration
 (1.00 g at rest), rotation rate and the three gyroscope axes.*
@@ -135,11 +135,11 @@ monitoring and calibration tool.
 ## Repository layout
 
 ```
-motioncore-imu-healthband/
+imu-motion-sensing-bmi270/
 ├── firmware/                 nRF52840 · Zephyr RTOS
 │   ├── CMakeLists.txt  prj.conf  app.overlay  sample.yaml
 │   └── src/  main.c  bmi270_fifo.c  bmi270_fifo.h
-├── monitor/                  MotionCore Monitor (Python desktop app)
+├── monitor/                  IMU Monitor (Python desktop app)
 │   ├── run_gui.py  requirements.txt
 │   └── imu_gui/  main_window  protocol  sources  fusion  motion  calibration  recording
 │                 widgets/  board3d  dials

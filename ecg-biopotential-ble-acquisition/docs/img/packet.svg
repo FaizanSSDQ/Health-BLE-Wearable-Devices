@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1280" height="640" fill="#ffffff"/>
+  <text x="640" y="40" text-anchor="middle" font-size="24" font-weight="600" fill="#111827">BLE frames on the TX characteristic</text>
+  <text x="640" y="66" text-anchor="middle" font-size="15" fill="#4b5563">the receiver dispatches on length first: 16 = status only, 514 = full frame, anything else = ASCII reply</text>
+
+  <!-- full frame bar: 514 bytes over 1180 px -> 2.296 px/byte -->
+  <text x="50" y="112" font-size="16" font-weight="600" fill="#111827">Full frame · 514 bytes</text>
+  <rect x="50" y="124" width="37" height="54" fill="#dbeafe" stroke="#2563eb"/>
+  <rect x="87" y="124" width="1033" height="54" fill="#dcfce7" stroke="#059669"/>
+  <rect x="1120" y="124" width="108" height="54" fill="#f3f4f6" stroke="#9ca3af"/>
+  <rect x="1228" y="124" width="12" height="54" fill="#fee2e2" stroke="#dc2626"/>
+  <g font-size="13" fill="#1f2937" text-anchor="middle">
+    <text x="68" y="156">status</text>
+    <text x="603" y="149">50 samples × 9 bytes</text>
+    <text x="603" y="167" fill="#4b5563">bytes 16 … 465</text>
+    <text x="1174" y="149">reserved</text>
+    <text x="1174" y="167" fill="#4b5563">466 … 512</text>
+  </g>
+  <text x="1234" y="198" text-anchor="middle" font-size="12" fill="#dc2626">CRC-8</text>
+  <text x="68" y="198" text-anchor="middle" font-size="12" fill="#2563eb">0 … 15</text>
+
+  <!-- status prefix detail -->
+  <text x="50" y="252" font-size="16" font-weight="600" fill="#111827">Status prefix · bytes 0 … 15 (also the whole 16-byte status-only frame)</text>
+  <g font-size="12.5" text-anchor="middle">
+    <!-- 16 cells, widths in bytes; cell unit 73.75 px -->
+    <rect x="50" y="266" width="73" height="60" fill="#dbeafe" stroke="#2563eb"/><text x="86" y="290" fill="#111827" font-weight="600">0x1F</text><text x="86" y="310" fill="#4b5563">start</text>
+    <rect x="123" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="159" y="290" fill="#111827" font-weight="600">contact</text><text x="159" y="310" fill="#4b5563">0x11 / 0x00</text>
+    <rect x="196" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="232" y="290" fill="#111827" font-weight="600">SOC</text><text x="232" y="310" fill="#4b5563">%</text>
+    <rect x="269" y="266" width="146" height="60" fill="#ffffff" stroke="#2563eb"/><text x="342" y="290" fill="#111827" font-weight="600">current i16</text><text x="342" y="310" fill="#4b5563">mA, LE</text>
+    <rect x="415" y="266" width="146" height="60" fill="#ffffff" stroke="#2563eb"/><text x="488" y="290" fill="#111827" font-weight="600">nRF temp i16</text><text x="488" y="310" fill="#4b5563">°C × 4</text>
+    <rect x="561" y="266" width="146" height="60" fill="#fef3c7" stroke="#d97706"/><text x="634" y="290" fill="#111827" font-weight="600">lead status u16</text><text x="634" y="310" fill="#4b5563">E1..E6 off, RLD, sat</text>
+    <rect x="707" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="743" y="290" fill="#111827" font-weight="600">RSSI</text><text x="743" y="310" fill="#4b5563">dBm</text>
+    <rect x="780" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="816" y="290" fill="#111827" font-weight="600">FW maj</text>
+    <rect x="853" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="889" y="290" fill="#111827" font-weight="600">min|pat</text><text x="889" y="310" fill="#4b5563">nibbles</text>
+    <rect x="926" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="962" y="290" fill="#111827" font-weight="600">AFE</text><text x="962" y="310" fill="#4b5563">present</text>
+    <rect x="999" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="1035" y="290" fill="#111827" font-weight="600">gauge</text><text x="1035" y="310" fill="#4b5563">present</text>
+    <rect x="1072" y="266" width="73" height="60" fill="#ffffff" stroke="#2563eb"/><text x="1108" y="290" fill="#111827" font-weight="600">DRDY</text><text x="1108" y="310" fill="#4b5563">healthy</text>
+    <rect x="1145" y="266" width="73" height="60" fill="#dbeafe" stroke="#2563eb"/><text x="1181" y="290" fill="#111827" font-weight="600">0x1F</text><text x="1181" y="310" fill="#4b5563">end</text>
+  </g>
+  <g font-size="11.5" fill="#6b7280" text-anchor="middle">
+    <text x="86" y="342">0</text><text x="159" y="342">1</text><text x="232" y="342">2</text><text x="342" y="342">3 · 4</text><text x="488" y="342">5 · 6</text><text x="634" y="342">7 · 8</text><text x="743" y="342">9</text><text x="816" y="342">10</text><text x="889" y="342">11</text><text x="962" y="342">12</text><text x="1035" y="342">13</text><text x="1108" y="342">14</text><text x="1181" y="342">15</text>
+  </g>
+
+  <!-- sample detail -->
+  <text x="50" y="400" font-size="16" font-weight="600" fill="#111827">One sample · 9 bytes</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="50" y="414" width="100" height="60" fill="#dcfce7" stroke="#059669"/><text x="100" y="440" font-weight="600" fill="#111827">0xA0</text><text x="100" y="460" fill="#4b5563">start</text>
+    <rect x="150" y="414" width="100" height="60" fill="#ffffff" stroke="#059669"/><text x="200" y="440" font-weight="600" fill="#111827">counter</text><text x="200" y="460" fill="#4b5563">mod 256</text>
+    <rect x="250" y="414" width="300" height="60" fill="#ffffff" stroke="#059669"/><text x="400" y="440" font-weight="600" fill="#111827">channel A · 24-bit, MSB first</text><text x="400" y="460" fill="#4b5563">e.g. lead I</text>
+    <rect x="550" y="414" width="300" height="60" fill="#ffffff" stroke="#059669"/><text x="700" y="440" font-weight="600" fill="#111827">channel B · 24-bit, MSB first</text><text x="700" y="460" fill="#4b5563">e.g. lead II</text>
+    <rect x="850" y="414" width="100" height="60" fill="#dcfce7" stroke="#059669"/><text x="900" y="440" font-weight="600" fill="#111827">0xC0</text><text x="900" y="460" fill="#4b5563">stop</text>
+  </g>
+  <g font-size="13.5" fill="#1f2937">
+    <text x="985" y="432">µV = code × 0.673 / gain</text>
+    <text x="985" y="456" fill="#4b5563">(AVDD 5 V, 2× ADC mode)</text>
+  </g>
+
+  <!-- rules -->
+  <rect x="50" y="508" width="1180" height="104" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <g font-size="14" fill="#1f2937">
+    <text x="72" y="538">• Full frames only while contact = 0x11, AFE present and data-ready healthy; otherwise a status-only frame every 50 / rate seconds.</text>
+    <text x="72" y="564">• CRC-8 (polynomial 0x07, init 0x00) over bytes 0 … 512 of a full frame. The counter counts every acquired sample, so a jump shows samples not sent.</text>
+    <text x="72" y="590">• 250 SPS → 5 frames/s (2570 B/s); status only → 80 B/s. 1 kSPS montage → 20 frames/s. Text replies never use the lengths 16 or 514.</text>
+  </g>
+</svg>
